@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { currentId, firstId, getStrip, type Strip } from "../strips";
 import { useViewMode } from "../viewMode";
@@ -27,6 +28,51 @@ function Navigation({ strip }: { strip: Strip }) {
       )}
       <span className="sep">&nbsp;&nbsp;&nbsp;&nbsp;</span>
       <Link to="/">Current &raquo;&raquo;</Link>
+    </p>
+  );
+}
+
+// Opens the native share sheet where there is one (iOS, Android, Safari),
+// otherwise copies the strip's link.
+function ShareButton({ id, title }: { id: string; title: string }) {
+  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
+
+  useEffect(() => {
+    if (status === "idle") return;
+    const t = setTimeout(() => setStatus("idle"), 2000);
+    return () => clearTimeout(t);
+  }, [status]);
+
+  // Link to the strip itself, even when it's shown as the home page.
+  const url = `${window.location.origin}/${id}`;
+
+  async function share() {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: `Abstruse Goose | ${title}`, url });
+        return;
+      } catch (e) {
+        // Closing the share sheet isn't an error.
+        if (e instanceof DOMException && e.name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setStatus("copied");
+    } catch {
+      setStatus("failed");
+    }
+  }
+
+  return (
+    <p className="share">
+      <button type="button" className="link-button" onClick={share}>
+        {status === "copied"
+          ? "Link copied!"
+          : status === "failed"
+            ? "Couldn\u2019t copy the link"
+            : "Share"}
+      </button>
     </p>
   );
 }
@@ -95,6 +141,7 @@ function ComicStrip() {
         // The hover text can't be seen on touch screens, so show it.
         <p className="alt-text">{strip.image_title}</p>
       )}
+      <ShareButton id={id} title={stripTitle} />
       <div
         id="blog_text"
         dangerouslySetInnerHTML={{ __html: strip.blog_text }}

@@ -14,6 +14,7 @@ strips stay reachable.
 - The original "privacy" page has been replaced with "about this mirror" page since there's no useful info about privacy (this mirror doesn't have any tracking or 3rd party tools).
 - The original "store" link (that led to a defunct store page) has been replaced with "report an issue" link leading to new GitHub issue page.
 - "search" has been added.
+- A "Share" button under each comic opens the device's share menu, or copies the comic's link where there isn't one.
 - The site can be installed as an app (PWA), and all comics can be downloaded for offline reading ("offline reading" link in the footer). The installed app reopens on the last page you viewed.
 - A mobile version has been added: the same layout sized for small screens, with each comic's hover (title) text shown below the image since it can't be seen on touch screens. It's picked automatically based on screen width; the "mobile version" / "original version" link in the footer switches between them and the choice is remembered.
 - Minor encoding fixes.

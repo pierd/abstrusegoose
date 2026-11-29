@@ -220,6 +220,12 @@ ul {
   cursor: pointer;
 }
 
+/* Share button under the strip */
+.share {
+  margin: 0.6em 0 0;
+  font-size: 75%;
+}
+
 /* Mobile version (html.mobile, see src/viewMode.ts). Same look as the
    original, sized for small screens. */
 html.mobile {
@@ -274,6 +280,7 @@ html.mobile #melikes p {
 }
 
 /* Comfortable tap targets */
+html.mobile .share button,
 html.mobile nav a,
 html.mobile .strip-nav a {
   padding: 0.35em 0;
