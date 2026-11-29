@@ -131,3 +131,6 @@ an image), `previous_id`, `next_id`, `blog_text`.
   issue" link.
 - The "privacy" page is replaced with "about this mirror".
 - Licensed under Creative Commons Attribution-Noncommercial 3.0 United States.
+- Any user-visible change that makes the mirror differ from the original site
+  (new features, replaced pages/links, content fixes) must be added to the
+  "Changes from the original" section in `README.md`.
