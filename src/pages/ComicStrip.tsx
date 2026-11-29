@@ -64,16 +64,61 @@ function ShareButton({ id, title }: { id: string; title: string }) {
     }
   }
 
+  const label =
+    status === "copied"
+      ? "Link copied"
+      : status === "failed"
+        ? "Couldn\u2019t copy the link"
+        : "Share";
+
   return (
-    <p className="share">
-      <button type="button" className="link-button" onClick={share}>
-        {status === "copied"
-          ? "Link copied!"
-          : status === "failed"
-            ? "Couldn\u2019t copy the link"
-            : "Share"}
+    <>
+      <button
+        type="button"
+        className="link-button share-button"
+        onClick={share}
+        title={label}
+        aria-label={label}
+      >
+        {status === "copied" ? <CheckIcon /> : <ShareIcon />}
       </button>
-    </p>
+      {status !== "idle" && (
+        <span className="share-status" role="status">
+          {label}
+        </span>
+      )}
+    </>
+  );
+}
+
+// Box with an arrow out of it, the share symbol iOS and macOS use.
+function ShareIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true">
+      <path
+        d="M12 3v12M7.5 7.5 12 3l4.5 4.5M8 11H6v10h12V11h-2"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true">
+      <path
+        d="M5 12.5 10 17.5 19 7"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }
 
@@ -129,7 +174,8 @@ function ComicStrip() {
       <title>Abstruse Goose | {stripTitle}</title>
       <Navigation strip={strip} />
       <h1 className="storytitle">
-        <Link to={`/${id}`}>{stripTitle}</Link>
+        <Link to={`/${id}`}>{stripTitle}</Link>{" "}
+        <ShareButton id={id} title={stripTitle} />
       </h1>
       <br />
       {strip.image_anchor ? (
@@ -141,7 +187,6 @@ function ComicStrip() {
         // The hover text can't be seen on touch screens, so show it.
         <p className="alt-text">{strip.image_title}</p>
       )}
-      <ShareButton id={id} title={stripTitle} />
       <div
         id="blog_text"
         dangerouslySetInnerHTML={{ __html: strip.blog_text }}

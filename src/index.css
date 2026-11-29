@@ -220,10 +220,23 @@ ul {
   cursor: pointer;
 }
 
-/* Share button under the strip */
-.share {
-  margin: 0.6em 0 0;
-  font-size: 75%;
+/* Share icon right after the strip title */
+.share-button {
+  font-size: 100%;
+  margin-left: 0.15em;
+  vertical-align: -0.1em;
+  line-height: 1;
+}
+
+.share-button svg {
+  display: block;
+}
+
+.share-status {
+  margin-left: 0.4em;
+  font-size: 60%;
+  font-weight: normal;
+  color: #888;
 }
 
 /* Mobile version (html.mobile, see src/viewMode.ts). Same look as the
@@ -280,7 +293,6 @@ html.mobile #melikes p {
 }
 
 /* Comfortable tap targets */
-html.mobile .share button,
 html.mobile nav a,
 html.mobile .strip-nav a {
   padding: 0.35em 0;
@@ -307,6 +319,12 @@ html.mobile #melikes {
 
 html.mobile .storytitle {
   overflow-wrap: anywhere;
+}
+
+/* Bigger tap area without moving the icon */
+html.mobile .share-button {
+  padding: 0.3em;
+  margin: -0.3em 0 -0.3em -0.15em;
 }
 
 html.mobile .alt-text {
