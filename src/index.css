@@ -209,3 +209,135 @@ ul {
   margin: 0 0.5em 0.5em 0;
   padding: 0.4em 0.8em;
 }
+
+/* View-mode toggle in the footer, styled like the links around it */
+.link-button {
+  font: inherit;
+  color: #006699;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Mobile version (html.mobile, see src/viewMode.ts). Same look as the
+   original, sized for small screens. */
+html.mobile {
+  background-image: none;
+}
+
+html.mobile body {
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  margin: 0.25em;
+  padding: 0.3em 0.4em;
+  font-size: 100%;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+html.mobile img,
+html.mobile video,
+html.mobile #blog_text iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+html.mobile #blog_text iframe {
+  aspect-ratio: 4 / 3;
+}
+
+html.mobile .iframe-wrap {
+  overflow-x: auto;
+}
+
+/* Spacing made of &nbsp; doesn't wrap; use flex gaps instead. */
+html.mobile .sep {
+  display: none;
+}
+
+html.mobile nav,
+html.mobile #melikes,
+html.mobile .privacy p,
+html.mobile .strip-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.4em 1.2em;
+}
+
+html.mobile #melikes p {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+/* Comfortable tap targets */
+html.mobile nav a,
+html.mobile .strip-nav a {
+  padding: 0.35em 0;
+}
+
+html.mobile nav {
+  font-size: 85%;
+}
+
+html.mobile .strip-nav {
+  font-size: 90%;
+  column-gap: 0.9em;
+}
+
+html.mobile .privacy {
+  font-size: 80%;
+}
+
+html.mobile .creativecommons,
+html.mobile .credit,
+html.mobile #melikes {
+  font-size: 75%;
+}
+
+html.mobile .storytitle {
+  overflow-wrap: anywhere;
+}
+
+html.mobile .alt-text {
+  text-align: left;
+  margin: 0.8em 4% 0;
+  padding: 0.5em 0.7em;
+  font-size: 85%;
+  font-style: italic;
+  color: #333;
+  background: #f4f4f4;
+  border-left: 3px solid #006699;
+}
+
+html.mobile #blog_text {
+  margin: 0 4%;
+  font-size: 90%;
+  overflow-wrap: anywhere;
+}
+
+html.mobile #archive {
+  font-size: 90%;
+}
+
+html.mobile #archive li {
+  padding: 0.2em 0;
+}
+
+html.mobile .search-input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+html.mobile .search-results,
+html.mobile .search-section-heading {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+html.mobile .search-result-thumb {
+  width: 72px;
+}

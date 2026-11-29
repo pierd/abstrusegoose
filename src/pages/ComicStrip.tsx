@@ -1,30 +1,31 @@
 import { Link, useParams } from "react-router-dom";
 import { currentId, firstId, getStrip, type Strip } from "../strips";
+import { useViewMode } from "../viewMode";
 
 
 function Navigation({ strip }: { strip: Strip }) {
   return (
-    <p>
+    <p className="strip-nav">
       {strip.previous_id !== null ? (
         <Link to={`/${firstId}`}>&laquo;&laquo; First</Link>
       ) : (
         <>&laquo;&laquo; First</>
       )}
-      &nbsp;&nbsp;&nbsp;&nbsp;
+      <span className="sep">&nbsp;&nbsp;&nbsp;&nbsp;</span>
       {strip.previous_id !== null ? (
         <Link to={`/${strip.previous_id}`}>&laquo; Previous</Link>
       ) : (
         <>&laquo; Previous</>
       )}
-      &nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+      <span className="sep">&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;</span>
       <Link to="/random">Random</Link>
-      &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+      <span className="sep">&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;</span>
       {strip.next_id !== null ? (
         <Link to={`/${strip.next_id}`}>Next &raquo;</Link>
       ) : (
         <>Next &raquo;</>
       )}
-      &nbsp;&nbsp;&nbsp;&nbsp;
+      <span className="sep">&nbsp;&nbsp;&nbsp;&nbsp;</span>
       <Link to="/">Current &raquo;&raquo;</Link>
     </p>
   );
@@ -32,6 +33,7 @@ function Navigation({ strip }: { strip: Strip }) {
 
 function ComicStrip() {
   const params = useParams();
+  const viewMode = useViewMode();
   const splat = params["*"];
   const id = splat && splat.length > 0 ? splat : currentId;
 
@@ -63,14 +65,17 @@ function ComicStrip() {
       <em>This strip is interactive and isn&rsquo;t available offline.</em>
     </p>
   ) : strip.iframe_url ? (
-    <iframe
-      src={strip.iframe_url}
-      width={strip.iframe_width ?? undefined}
-      height={strip.iframe_height ?? undefined}
-      title={stripTitle}
-      scrolling="no"
-      style={{ border: 0 }}
-    />
+    // Games have a fixed size; on narrow screens they scroll sideways.
+    <div className="iframe-wrap">
+      <iframe
+        src={strip.iframe_url}
+        width={strip.iframe_width ?? undefined}
+        height={strip.iframe_height ?? undefined}
+        title={stripTitle}
+        scrolling="no"
+        style={{ border: 0 }}
+      />
+    </div>
   ) : null;
 
   return (
@@ -85,6 +90,10 @@ function ComicStrip() {
         <a href={strip.image_anchor}>{image}</a>
       ) : (
         image
+      )}
+      {viewMode === "mobile" && strip.image_url && strip.image_title && (
+        // The hover text can't be seen on touch screens, so show it.
+        <p className="alt-text">{strip.image_title}</p>
       )}
       <div
         id="blog_text"

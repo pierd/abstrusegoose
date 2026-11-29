@@ -26,6 +26,12 @@ mirror to keep the strips accessible.
   has site images (logo, etc.), and `public/doublesecretarchives/` has hidden
   archive content.
 - **Styling:** `src/index.css` -- single global stylesheet.
+- **Mobile version:** `src/viewMode.ts` picks "original" or "mobile" (auto by
+  viewport width until the reader uses the footer toggle, then the stored
+  choice wins) and sets `html.mobile`; mobile styles are the `html.mobile`
+  rules at the end of `index.css`. Spacing made of `&nbsp;` is wrapped in
+  `<span className="sep">` so mobile can hide it and use flex gaps instead.
+  Mobile also shows the strip's hover text (`image_title`) under the image.
 - **Config:** `vite.config.ts` -- Vite config with `base` set to
   `https://abstrusegoose.xyz/`.
 - **PWA / offline:** `public/manifest.webmanifest` + `public/icons/` make the

@@ -14,10 +14,12 @@ import RandomStrip from './pages/RandomStrip.tsx'
 import Offline from './pages/Offline.tsx'
 import Search from './pages/SearchLazy.tsx'
 import { resumeLastPage } from './lastPage.ts'
+import { initViewMode } from './viewMode.ts'
 import './index.css'
 
 // Installed app launches at /?resume: reopen the last viewed page.
 resumeLastPage()
+initViewMode()
 
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {

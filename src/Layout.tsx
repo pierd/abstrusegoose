@@ -1,8 +1,10 @@
 import { Link, Outlet } from "react-router-dom";
 import { useRememberPage } from "./lastPage";
+import { setViewMode, useViewMode } from "./viewMode";
 
 function Layout() {
   useRememberPage();
+  const viewMode = useViewMode();
   return (
     <>
       <header>
@@ -29,13 +31,13 @@ function Layout() {
       <footer>
         <nav>
           <Link to="/">HOME</Link>
-          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          <span className="sep">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
           <Link to="/archive">ARCHIVE</Link>
-          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          <span className="sep">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
           <Link to="/feedthegoose">FEED THE GOOSE</Link>
-          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          <span className="sep">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
           <a href="https://github.com/pierd/abstrusegoose/issues/new" target="_blank">REPORT AN ISSUE</a>
-          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          <span className="sep">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
           <Link to="/search">SEARCH</Link>
         </nav>
 
@@ -44,12 +46,12 @@ function Layout() {
             <b>melikes</b>
           </p>
           <a href="https://brownsharpie.courtneygibbons.org">Brown Sharpie</a>
-          &nbsp;&nbsp;
-          <a href="https://www.explosm.net/comics/new">Cy&H</a>&nbsp;&nbsp;
-          <a href="https://www.exocomics.com">EXTRAORDINARY</a>&nbsp;&nbsp;
-          <a href="https://pbfcomics.com">PBF</a>&nbsp;&nbsp;
-          <a href="https://web.archive.org/web/*/popstrip.com">popstrip</a>&nbsp;&nbsp;
-          <a href="https://web.archive.org/web/*/spikedmath.com">spiked math</a>&nbsp;&nbsp;
+          <span className="sep">&nbsp;&nbsp;</span>
+          <a href="https://www.explosm.net/comics/new">Cy&H</a><span className="sep">&nbsp;&nbsp;</span>
+          <a href="https://www.exocomics.com">EXTRAORDINARY</a><span className="sep">&nbsp;&nbsp;</span>
+          <a href="https://pbfcomics.com">PBF</a><span className="sep">&nbsp;&nbsp;</span>
+          <a href="https://web.archive.org/web/*/popstrip.com">popstrip</a><span className="sep">&nbsp;&nbsp;</span>
+          <a href="https://web.archive.org/web/*/spikedmath.com">spiked math</a><span className="sep">&nbsp;&nbsp;</span>
           <a href="https://www.xkcd.com">xkcd</a>
         </div>
 
@@ -86,12 +88,22 @@ function Layout() {
         <div className="privacy">
           <p>
             <Link to="/about">about</Link>
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <span className="sep">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
             <Link to="/faq">faq</Link>
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <span className="sep">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
             <Link to="/about-this-mirror">about this mirror</Link>
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <span className="sep">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
             <Link to="/offline">offline reading</Link>
+            <span className="sep">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+            <button
+              type="button"
+              className="link-button"
+              onClick={() =>
+                setViewMode(viewMode === "mobile" ? "original" : "mobile")
+              }
+            >
+              {viewMode === "mobile" ? "original version" : "mobile version"}
+            </button>
           </p>
         </div>
       </footer>

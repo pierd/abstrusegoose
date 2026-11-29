@@ -15,6 +15,7 @@ strips stay reachable.
 - The original "store" link (that led to a defunct store page) has been replaced with "report an issue" link leading to new GitHub issue page.
 - "search" has been added.
 - The site can be installed as an app (PWA), and all comics can be downloaded for offline reading ("offline reading" link in the footer). The installed app reopens on the last page you viewed.
+- A mobile version has been added: the same layout sized for small screens, with each comic's hover (title) text shown below the image since it can't be seen on touch screens. It's picked automatically based on screen width; the "mobile version" / "original version" link in the footer switches between them and the choice is remembered.
 - Minor encoding fixes.
 - All links have been changed from "http://" to "https://".
 - Some links to external sites stopped working (websites no longer there), they have been changed with Internet Archive URLs.
